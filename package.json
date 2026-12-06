@@ -1,0 +1,13 @@
+{
+  "name": "launchkit",
+  "private": true,
+  "description": "Launchkit: design system + starters para lanzar productos B2C (Next.js + Expo).",
+  "scripts": {
+    "tokens": "pnpm --filter @launchkit/tokens build",
+    "dev:landing": "pnpm --filter landing dev",
+    "dev:mobile": "pnpm --filter mobile start",
+    "build:landing": "pnpm --filter landing build",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "packageManager": "pnpm@10.33.3"
+}

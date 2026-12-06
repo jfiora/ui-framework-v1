@@ -1,0 +1,18 @@
+{
+  "name": "@launchkit/ui-native",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@launchkit/tokens": "workspace:*" },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-native": "*",
+    "expo-haptics": "*",
+    "expo-font": "*",
+    "@expo-google-fonts/cal-sans": "*",
+    "@expo-google-fonts/geist": "*",
+    "@expo-google-fonts/geist-mono": "*"
+  }
+}

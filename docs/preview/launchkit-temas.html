@@ -1,0 +1,359 @@
+<!doctype html><html><head><meta charset=utf-8><style>@import url("https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap");
+
+/* Launchkit — component layer. Reads only tokens (tokens.css). */
+:root { --ease-spring: cubic-bezier(.34, 1.56, .64, 1); --ease-out: cubic-bezier(.22, 1, .36, 1); }
+[data-theme="terminal"] { --font-display: var(--font-mono); }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.lk-pad { padding: var(--space-5); }
+.lk-row-wrap { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-5); }
+.lk-stack { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); }
+.lk-muted { color: var(--ink-muted); }
+.lk-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 500; }
+.lk-pos { color: var(--positive); }
+.lk-neg { color: var(--negative); }
+
+/* Eyebrow */
+.lk-eyebrow { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-strong); }
+
+/* Button */
+.lk-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 44px; padding: 0 20px; border: 1px solid transparent; border-radius: var(--radius-pill); font: 600 15px/1 var(--font-sans); letter-spacing: -.1px; cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: transform var(--dur-base) var(--ease-spring), background-color var(--dur-fast), box-shadow var(--dur-fast); }
+.lk-btn:active { transform: scale(.96); }
+.lk-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lk-btn-primary { background: var(--brand); color: var(--on-brand); box-shadow: var(--glow); }
+.lk-btn-primary:hover { filter: brightness(1.06); }
+.lk-btn-secondary { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+.lk-btn-secondary:hover { border-color: var(--line-strong); }
+.lk-btn-ghost { background: transparent; color: var(--ink); }
+.lk-btn-ghost:hover { background: var(--surface-2); }
+.lk-btn-lg { height: 52px; padding: 0 26px; font-size: 16px; }
+.lk-btn-sm { height: 36px; padding: 0 14px; font-size: 14px; }
+.lk-btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+/* Badge */
+.lk-badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--radius-pill); font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; background: var(--brand-soft); color: var(--brand-strong); }
+.lk-badge-neutral { background: var(--surface-2); color: var(--ink-muted); }
+.lk-badge-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Input */
+.lk-field { display: flex; flex-direction: column; gap: 6px; }
+.lk-label { font-size: 14px; font-weight: 500; color: var(--ink); }
+.lk-help { font-size: 13px; color: var(--ink-muted); }
+.lk-input { height: 48px; width: 100%; padding: 0 16px; border-radius: var(--radius-md); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 400 16px/1 var(--font-sans); transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+.lk-input::placeholder { color: var(--ink-muted); }
+.lk-input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px var(--brand-soft); }
+/* Combo: input with a button inside (hero capture) */
+.lk-combo { display: flex; align-items: center; gap: var(--space-2); height: 60px; padding: 6px 6px 6px 20px; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: var(--surface); }
+.lk-combo:focus-within { border-color: var(--focus); box-shadow: 0 0 0 3px var(--brand-soft); }
+.lk-combo input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 400 16px/1 var(--font-sans); outline: none; }
+.lk-combo input::placeholder { color: var(--ink-muted); }
+
+/* Card */
+.lk-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-5); }
+.lk-card-xl { border-radius: var(--radius-xl); padding: var(--space-6); }
+.lk-card h3 { margin: var(--space-2) 0 0; font: 400 28px/1.05 var(--font-display); letter-spacing: -.8px; }
+.lk-card p { margin: var(--space-2) 0 0; color: var(--ink-muted); font-size: 15px; line-height: 22px; }
+
+/* Floating nav */
+.lk-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); height: 60px; padding: 0 8px 0 20px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--surface) 78%, transparent); border: 1px solid var(--line); backdrop-filter: blur(14px); box-shadow: var(--float); }
+.lk-logo { font: 400 22px/1 var(--font-display); letter-spacing: -.6px; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+.lk-logo i { width: 22px; height: 22px; border-radius: 7px; background: var(--brand); display: inline-block; }
+.lk-nav-links { display: flex; gap: var(--space-5); font-size: 14px; color: var(--ink-muted); }
+.lk-nav-links a { color: inherit; text-decoration: none; }
+.lk-nav-links a:hover { color: var(--ink); }
+
+/* Hero */
+.lk-hero { position: relative; text-align: center; padding: var(--space-9) var(--space-5) var(--space-8); overflow: hidden; }
+.lk-hero::before { content: ""; position: absolute; inset: -40% -10% auto; height: 120%; background: radial-gradient(50% 50% at 50% 50%, var(--brand-soft), transparent 70%); opacity: .9; pointer-events: none; }
+.lk-hero > * { position: relative; }
+.lk-hero h1 { margin: var(--space-4) auto 0; max-width: 760px; font: 400 72px/.95 var(--font-display); letter-spacing: -2.5px; }
+.lk-hero p { margin: var(--space-5) auto 0; max-width: 520px; font-size: 18px; line-height: 28px; color: var(--ink-muted); }
+.lk-hero-ctas { margin-top: var(--space-6); display: inline-flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center; }
+@media (max-width: 640px) { .lk-hero h1 { font-size: 44px; letter-spacing: -1.4px; } }
+
+/* Feature grid */
+.lk-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); padding: var(--space-5); }
+@media (max-width: 720px) { .lk-grid-3 { grid-template-columns: 1fr; } }
+
+/* List row (ranked / data) */
+.lk-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-2); }
+.lk-li { display: grid; grid-template-columns: 24px 36px 1fr auto; align-items: center; gap: var(--space-3); padding: 10px var(--space-3); border-radius: var(--radius-md); transition: background-color var(--dur-fast); }
+.lk-li:hover { background: var(--surface-2); }
+.lk-li-rank { font: 500 13px/1 var(--font-mono); color: var(--ink-muted); }
+.lk-li-av { width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--brand-soft); color: var(--brand-strong); display: grid; place-items: center; font: 600 14px/1 var(--font-sans); }
+.lk-li-name { font-weight: 600; font-size: 15px; }
+.lk-li-meta { font-size: 13px; color: var(--ink-muted); }
+.lk-li-val { text-align: right; }
+
+/* Stat tile */
+.lk-stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-5); }
+.lk-stat-val { font: 400 40px/1 var(--font-display); letter-spacing: -1.2px; margin-top: var(--space-3); }
+.lk-stat-delta { margin-top: var(--space-2); font: 500 13px/1 var(--font-mono); }
+
+/* Mobile tab bar */
+.lk-tabbar { display: flex; justify-content: space-around; align-items: center; height: 64px; padding: 0 8px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--float); }
+.lk-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 56px; padding: 8px 0; font-size: 11px; font-weight: 500; color: var(--ink-muted); border: 0; background: none; cursor: pointer; }
+.lk-tab svg { width: 22px; height: 22px; }
+.lk-tab[aria-selected="true"] { color: var(--brand-strong); }
+.lk-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
+
+/* Toast */
+.lk-toast { display: inline-flex; align-items: center; gap: var(--space-3); padding: 12px 16px 12px 12px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--float); font-size: 15px; font-weight: 500; }
+.lk-toast-ic { width: 28px; height: 28px; border-radius: 50%; background: var(--brand-soft); color: var(--brand-strong); display: grid; place-items: center; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+[data-theme="midnight"]{--bg:#07061a;--surface:#110f26;--surface-2:#1c1a38;--line:#2a2748;--line-strong:#67629c;--ink:#f2f0ff;--ink-muted:#a3a0c2;--brand:#b8b0ff;--on-brand:#14112e;--brand-soft:#2a2552;--brand-strong:#cfc9ff;--positive:#4ade80;--negative:#f87171;--focus:#b8b0ff;--glow:0 10px 32px rgba(184,176,255,0.28);--float:0 12px 40px rgba(0,0,0,0.5);}[data-theme="terminal"]{--bg:#0b0d0c;--surface:#121614;--surface-2:#1a201c;--line:#26302a;--line-strong:#5e7266;--ink:#eef5ef;--ink-muted:#9aa8a0;--brand:#86efac;--on-brand:#062b14;--brand-soft:#143222;--brand-strong:#a7f3c4;--positive:#4ade80;--negative:#f87171;--focus:#86efac;--glow:0 8px 28px rgba(134,239,172,0.24);--float:0 12px 40px rgba(0,0,0,0.5);}[data-theme="daylight"]{--bg:#f6f5f2;--surface:#ffffff;--surface-2:#efede8;--line:#e3e0d9;--line-strong:#8c877c;--ink:#1b1a17;--ink-muted:#636058;--brand:#bf4a26;--on-brand:#ffffff;--brand-soft:#f6e2d9;--brand-strong:#9a3412;--positive:#15803d;--negative:#b91c1c;--focus:#bf4a26;--glow:0 10px 28px rgba(191,74,38,0.38);--float:0 12px 32px rgba(27,26,23,0.10);}[data-theme="ink"]{--bg:#050505;--surface:#0e0e0e;--surface-2:#171717;--line:#262626;--line-strong:#6b6b6b;--ink:#fafafa;--ink-muted:#a1a1a1;--brand:#fafafa;--on-brand:#0a0a0a;--brand-soft:#262626;--brand-strong:#fafafa;--positive:#4ade80;--negative:#f87171;--focus:#fafafa;--glow:0 8px 24px rgba(255,255,255,0.14);--float:0 12px 40px rgba(0,0,0,0.6);}:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;--radius-sm:8px;--radius-md:14px;--radius-lg:20px;--radius-xl:28px;--radius-pill:999px;--dur-fast:120ms;--dur-base:200ms;--dur-slow:360ms;--font-display:"Cal Sans", "Geist", ui-sans-serif, system-ui, sans-serif;--font-sans:"Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;--font-mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;}</style></head><body style="margin:0"><div data-theme="midnight" style="background:var(--bg);color:var(--ink);font-family:var(--font-sans)">
+<div class="lk-pad">
+  <nav class="lk-nav">
+    <span class="lk-logo"><i></i>orbit</span>
+    <span class="lk-nav-links"><a href="#">Features</a><a href="#">Pricing</a><a href="#">Blog</a></span>
+    <span style="display:flex;gap:8px"><a class="lk-btn lk-btn-ghost lk-btn-sm" href="#">Sign in</a><a class="lk-btn lk-btn-primary lk-btn-sm" href="#">Get started</a></span>
+  </nav>
+</div>
+
+<section class="lk-hero">
+  <span class="lk-badge lk-badge-dot">Now on iOS &amp; Android</span>
+  <h1>where habits become streaks.</h1>
+  <p>Track anything in two taps. Friends keep you honest, the app keeps you going.</p>
+  <div class="lk-hero-ctas">
+    <a class="lk-btn lk-btn-primary lk-btn-lg" href="#">Start for free</a>
+    <a class="lk-btn lk-btn-secondary lk-btn-lg" href="#">Download app</a>
+  </div>
+</section>
+
+<div class="lk-grid-3">
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Leaderboard</span><h3>climb past your friends</h3><p>Weekly ranks reset every Monday.</p></div>
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Feed</span><h3>see what others are doing</h3><p>Follow people, copy their routines.</p></div>
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Alerts</span><h3>nudges, not nagging</h3><p>One reminder, at the right moment.</p></div>
+</div>
+<div style="display:flex;flex-wrap:wrap">
+<div class="lk-pad" style="max-width:460px">
+  <div class="lk-list">
+    <div class="lk-li"><span class="lk-li-rank">1</span><span class="lk-li-av">S</span><div><div class="lk-li-name">Sofía M.</div><div class="lk-li-meta">42-day streak</div></div><div class="lk-li-val"><div class="lk-num">8.8K</div><div class="lk-num lk-pos" style="font-size:12px">+12.4%</div></div></div>
+    <div class="lk-li"><span class="lk-li-rank">2</span><span class="lk-li-av">T</span><div><div class="lk-li-name">Tomás R.</div><div class="lk-li-meta">31-day streak</div></div><div class="lk-li-val"><div class="lk-num">6.3K</div><div class="lk-num lk-pos" style="font-size:12px">+4.1%</div></div></div>
+    <div class="lk-li"><span class="lk-li-rank">3</span><span class="lk-li-av">L</span><div><div class="lk-li-name">Lu P.</div><div class="lk-li-meta">12-day streak</div></div><div class="lk-li-val"><div class="lk-num">4.8K</div><div class="lk-num lk-neg" style="font-size:12px">−2.0%</div></div></div>
+  </div>
+</div>
+
+<div class="lk-row-wrap" style="align-items:stretch">
+  <div class="lk-stat" style="min-width:220px"><span class="lk-eyebrow" style="color:var(--ink-muted)">This week</span><div class="lk-stat-val">$48,250</div><div class="lk-stat-delta lk-pos">▲ 12.4% vs last week</div></div>
+  <div class="lk-stat" style="min-width:220px"><span class="lk-eyebrow" style="color:var(--ink-muted)">Churn</span><div class="lk-stat-val">2.1%</div><div class="lk-stat-delta lk-neg">▼ 0.3 pts</div></div>
+</div>
+
+<div class="lk-pad" style="max-width:400px">
+  <div class="lk-tabbar" role="tablist">
+    <button class="lk-tab" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explore</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
+  </div>
+</div>
+
+<div class="lk-pad">
+  <div class="lk-toast"><span class="lk-toast-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Streak saved. 43 days</div>
+</div>
+</div>
+<div class="lk-row-wrap">
+  <button class="lk-btn lk-btn-primary lk-btn-lg">Start for free</button>
+  <button class="lk-btn lk-btn-secondary lk-btn-lg">Download app</button>
+  <button class="lk-btn lk-btn-ghost">Learn more</button>
+  <button class="lk-btn lk-btn-primary lk-btn-sm">Save</button>
+  <button class="lk-btn lk-btn-primary" disabled>Disabled</button>
+</div>
+
+<div class="lk-stack" style="max-width:520px">
+  <label class="lk-field"><span class="lk-label">Email</span><input class="lk-input" type="email" placeholder="you@email.com"><span class="lk-help">We'll never spam you.</span></label>
+  <div class="lk-combo"><input placeholder="Enter your website or a competitor" aria-label="Website"><button class="lk-btn lk-btn-primary">See results</button></div>
+</div>
+</div><div data-theme="terminal" style="background:var(--bg);color:var(--ink);font-family:var(--font-sans)">
+<div class="lk-pad">
+  <nav class="lk-nav">
+    <span class="lk-logo"><i></i>orbit</span>
+    <span class="lk-nav-links"><a href="#">Features</a><a href="#">Pricing</a><a href="#">Blog</a></span>
+    <span style="display:flex;gap:8px"><a class="lk-btn lk-btn-ghost lk-btn-sm" href="#">Sign in</a><a class="lk-btn lk-btn-primary lk-btn-sm" href="#">Get started</a></span>
+  </nav>
+</div>
+
+<section class="lk-hero">
+  <span class="lk-badge lk-badge-dot">Now on iOS &amp; Android</span>
+  <h1>where habits become streaks.</h1>
+  <p>Track anything in two taps. Friends keep you honest, the app keeps you going.</p>
+  <div class="lk-hero-ctas">
+    <a class="lk-btn lk-btn-primary lk-btn-lg" href="#">Start for free</a>
+    <a class="lk-btn lk-btn-secondary lk-btn-lg" href="#">Download app</a>
+  </div>
+</section>
+
+<div class="lk-grid-3">
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Leaderboard</span><h3>climb past your friends</h3><p>Weekly ranks reset every Monday.</p></div>
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Feed</span><h3>see what others are doing</h3><p>Follow people, copy their routines.</p></div>
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Alerts</span><h3>nudges, not nagging</h3><p>One reminder, at the right moment.</p></div>
+</div>
+<div style="display:flex;flex-wrap:wrap">
+<div class="lk-pad" style="max-width:460px">
+  <div class="lk-list">
+    <div class="lk-li"><span class="lk-li-rank">1</span><span class="lk-li-av">S</span><div><div class="lk-li-name">Sofía M.</div><div class="lk-li-meta">42-day streak</div></div><div class="lk-li-val"><div class="lk-num">8.8K</div><div class="lk-num lk-pos" style="font-size:12px">+12.4%</div></div></div>
+    <div class="lk-li"><span class="lk-li-rank">2</span><span class="lk-li-av">T</span><div><div class="lk-li-name">Tomás R.</div><div class="lk-li-meta">31-day streak</div></div><div class="lk-li-val"><div class="lk-num">6.3K</div><div class="lk-num lk-pos" style="font-size:12px">+4.1%</div></div></div>
+    <div class="lk-li"><span class="lk-li-rank">3</span><span class="lk-li-av">L</span><div><div class="lk-li-name">Lu P.</div><div class="lk-li-meta">12-day streak</div></div><div class="lk-li-val"><div class="lk-num">4.8K</div><div class="lk-num lk-neg" style="font-size:12px">−2.0%</div></div></div>
+  </div>
+</div>
+
+<div class="lk-row-wrap" style="align-items:stretch">
+  <div class="lk-stat" style="min-width:220px"><span class="lk-eyebrow" style="color:var(--ink-muted)">This week</span><div class="lk-stat-val">$48,250</div><div class="lk-stat-delta lk-pos">▲ 12.4% vs last week</div></div>
+  <div class="lk-stat" style="min-width:220px"><span class="lk-eyebrow" style="color:var(--ink-muted)">Churn</span><div class="lk-stat-val">2.1%</div><div class="lk-stat-delta lk-neg">▼ 0.3 pts</div></div>
+</div>
+
+<div class="lk-pad" style="max-width:400px">
+  <div class="lk-tabbar" role="tablist">
+    <button class="lk-tab" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explore</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
+  </div>
+</div>
+
+<div class="lk-pad">
+  <div class="lk-toast"><span class="lk-toast-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Streak saved. 43 days</div>
+</div>
+</div>
+<div class="lk-row-wrap">
+  <button class="lk-btn lk-btn-primary lk-btn-lg">Start for free</button>
+  <button class="lk-btn lk-btn-secondary lk-btn-lg">Download app</button>
+  <button class="lk-btn lk-btn-ghost">Learn more</button>
+  <button class="lk-btn lk-btn-primary lk-btn-sm">Save</button>
+  <button class="lk-btn lk-btn-primary" disabled>Disabled</button>
+</div>
+
+<div class="lk-stack" style="max-width:520px">
+  <label class="lk-field"><span class="lk-label">Email</span><input class="lk-input" type="email" placeholder="you@email.com"><span class="lk-help">We'll never spam you.</span></label>
+  <div class="lk-combo"><input placeholder="Enter your website or a competitor" aria-label="Website"><button class="lk-btn lk-btn-primary">See results</button></div>
+</div>
+</div><div data-theme="daylight" style="background:var(--bg);color:var(--ink);font-family:var(--font-sans)">
+<div class="lk-pad">
+  <nav class="lk-nav">
+    <span class="lk-logo"><i></i>orbit</span>
+    <span class="lk-nav-links"><a href="#">Features</a><a href="#">Pricing</a><a href="#">Blog</a></span>
+    <span style="display:flex;gap:8px"><a class="lk-btn lk-btn-ghost lk-btn-sm" href="#">Sign in</a><a class="lk-btn lk-btn-primary lk-btn-sm" href="#">Get started</a></span>
+  </nav>
+</div>
+
+<section class="lk-hero">
+  <span class="lk-badge lk-badge-dot">Now on iOS &amp; Android</span>
+  <h1>where habits become streaks.</h1>
+  <p>Track anything in two taps. Friends keep you honest, the app keeps you going.</p>
+  <div class="lk-hero-ctas">
+    <a class="lk-btn lk-btn-primary lk-btn-lg" href="#">Start for free</a>
+    <a class="lk-btn lk-btn-secondary lk-btn-lg" href="#">Download app</a>
+  </div>
+</section>
+
+<div class="lk-grid-3">
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Leaderboard</span><h3>climb past your friends</h3><p>Weekly ranks reset every Monday.</p></div>
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Feed</span><h3>see what others are doing</h3><p>Follow people, copy their routines.</p></div>
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Alerts</span><h3>nudges, not nagging</h3><p>One reminder, at the right moment.</p></div>
+</div>
+<div style="display:flex;flex-wrap:wrap">
+<div class="lk-pad" style="max-width:460px">
+  <div class="lk-list">
+    <div class="lk-li"><span class="lk-li-rank">1</span><span class="lk-li-av">S</span><div><div class="lk-li-name">Sofía M.</div><div class="lk-li-meta">42-day streak</div></div><div class="lk-li-val"><div class="lk-num">8.8K</div><div class="lk-num lk-pos" style="font-size:12px">+12.4%</div></div></div>
+    <div class="lk-li"><span class="lk-li-rank">2</span><span class="lk-li-av">T</span><div><div class="lk-li-name">Tomás R.</div><div class="lk-li-meta">31-day streak</div></div><div class="lk-li-val"><div class="lk-num">6.3K</div><div class="lk-num lk-pos" style="font-size:12px">+4.1%</div></div></div>
+    <div class="lk-li"><span class="lk-li-rank">3</span><span class="lk-li-av">L</span><div><div class="lk-li-name">Lu P.</div><div class="lk-li-meta">12-day streak</div></div><div class="lk-li-val"><div class="lk-num">4.8K</div><div class="lk-num lk-neg" style="font-size:12px">−2.0%</div></div></div>
+  </div>
+</div>
+
+<div class="lk-row-wrap" style="align-items:stretch">
+  <div class="lk-stat" style="min-width:220px"><span class="lk-eyebrow" style="color:var(--ink-muted)">This week</span><div class="lk-stat-val">$48,250</div><div class="lk-stat-delta lk-pos">▲ 12.4% vs last week</div></div>
+  <div class="lk-stat" style="min-width:220px"><span class="lk-eyebrow" style="color:var(--ink-muted)">Churn</span><div class="lk-stat-val">2.1%</div><div class="lk-stat-delta lk-neg">▼ 0.3 pts</div></div>
+</div>
+
+<div class="lk-pad" style="max-width:400px">
+  <div class="lk-tabbar" role="tablist">
+    <button class="lk-tab" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explore</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
+  </div>
+</div>
+
+<div class="lk-pad">
+  <div class="lk-toast"><span class="lk-toast-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Streak saved. 43 days</div>
+</div>
+</div>
+<div class="lk-row-wrap">
+  <button class="lk-btn lk-btn-primary lk-btn-lg">Start for free</button>
+  <button class="lk-btn lk-btn-secondary lk-btn-lg">Download app</button>
+  <button class="lk-btn lk-btn-ghost">Learn more</button>
+  <button class="lk-btn lk-btn-primary lk-btn-sm">Save</button>
+  <button class="lk-btn lk-btn-primary" disabled>Disabled</button>
+</div>
+
+<div class="lk-stack" style="max-width:520px">
+  <label class="lk-field"><span class="lk-label">Email</span><input class="lk-input" type="email" placeholder="you@email.com"><span class="lk-help">We'll never spam you.</span></label>
+  <div class="lk-combo"><input placeholder="Enter your website or a competitor" aria-label="Website"><button class="lk-btn lk-btn-primary">See results</button></div>
+</div>
+</div><div data-theme="ink" style="background:var(--bg);color:var(--ink);font-family:var(--font-sans)">
+<div class="lk-pad">
+  <nav class="lk-nav">
+    <span class="lk-logo"><i></i>orbit</span>
+    <span class="lk-nav-links"><a href="#">Features</a><a href="#">Pricing</a><a href="#">Blog</a></span>
+    <span style="display:flex;gap:8px"><a class="lk-btn lk-btn-ghost lk-btn-sm" href="#">Sign in</a><a class="lk-btn lk-btn-primary lk-btn-sm" href="#">Get started</a></span>
+  </nav>
+</div>
+
+<section class="lk-hero">
+  <span class="lk-badge lk-badge-dot">Now on iOS &amp; Android</span>
+  <h1>where habits become streaks.</h1>
+  <p>Track anything in two taps. Friends keep you honest, the app keeps you going.</p>
+  <div class="lk-hero-ctas">
+    <a class="lk-btn lk-btn-primary lk-btn-lg" href="#">Start for free</a>
+    <a class="lk-btn lk-btn-secondary lk-btn-lg" href="#">Download app</a>
+  </div>
+</section>
+
+<div class="lk-grid-3">
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Leaderboard</span><h3>climb past your friends</h3><p>Weekly ranks reset every Monday.</p></div>
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Feed</span><h3>see what others are doing</h3><p>Follow people, copy their routines.</p></div>
+  <div class="lk-card lk-card-xl"><span class="lk-eyebrow">Alerts</span><h3>nudges, not nagging</h3><p>One reminder, at the right moment.</p></div>
+</div>
+<div style="display:flex;flex-wrap:wrap">
+<div class="lk-pad" style="max-width:460px">
+  <div class="lk-list">
+    <div class="lk-li"><span class="lk-li-rank">1</span><span class="lk-li-av">S</span><div><div class="lk-li-name">Sofía M.</div><div class="lk-li-meta">42-day streak</div></div><div class="lk-li-val"><div class="lk-num">8.8K</div><div class="lk-num lk-pos" style="font-size:12px">+12.4%</div></div></div>
+    <div class="lk-li"><span class="lk-li-rank">2</span><span class="lk-li-av">T</span><div><div class="lk-li-name">Tomás R.</div><div class="lk-li-meta">31-day streak</div></div><div class="lk-li-val"><div class="lk-num">6.3K</div><div class="lk-num lk-pos" style="font-size:12px">+4.1%</div></div></div>
+    <div class="lk-li"><span class="lk-li-rank">3</span><span class="lk-li-av">L</span><div><div class="lk-li-name">Lu P.</div><div class="lk-li-meta">12-day streak</div></div><div class="lk-li-val"><div class="lk-num">4.8K</div><div class="lk-num lk-neg" style="font-size:12px">−2.0%</div></div></div>
+  </div>
+</div>
+
+<div class="lk-row-wrap" style="align-items:stretch">
+  <div class="lk-stat" style="min-width:220px"><span class="lk-eyebrow" style="color:var(--ink-muted)">This week</span><div class="lk-stat-val">$48,250</div><div class="lk-stat-delta lk-pos">▲ 12.4% vs last week</div></div>
+  <div class="lk-stat" style="min-width:220px"><span class="lk-eyebrow" style="color:var(--ink-muted)">Churn</span><div class="lk-stat-val">2.1%</div><div class="lk-stat-delta lk-neg">▼ 0.3 pts</div></div>
+</div>
+
+<div class="lk-pad" style="max-width:400px">
+  <div class="lk-tabbar" role="tablist">
+    <button class="lk-tab" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explore</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
+    <button class="lk-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
+  </div>
+</div>
+
+<div class="lk-pad">
+  <div class="lk-toast"><span class="lk-toast-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Streak saved. 43 days</div>
+</div>
+</div>
+<div class="lk-row-wrap">
+  <button class="lk-btn lk-btn-primary lk-btn-lg">Start for free</button>
+  <button class="lk-btn lk-btn-secondary lk-btn-lg">Download app</button>
+  <button class="lk-btn lk-btn-ghost">Learn more</button>
+  <button class="lk-btn lk-btn-primary lk-btn-sm">Save</button>
+  <button class="lk-btn lk-btn-primary" disabled>Disabled</button>
+</div>
+
+<div class="lk-stack" style="max-width:520px">
+  <label class="lk-field"><span class="lk-label">Email</span><input class="lk-input" type="email" placeholder="you@email.com"><span class="lk-help">We'll never spam you.</span></label>
+  <div class="lk-combo"><input placeholder="Enter your website or a competitor" aria-label="Website"><button class="lk-btn lk-btn-primary">See results</button></div>
+</div>
+</div></body></html>
