@@ -21,9 +21,14 @@ for (const slug of readdirSync(kitsDir)) {
   for (const p of JSON.parse(readFileSync(file, "utf8")).previews ?? []) apps.add(p.app);
 }
 
+// En Vercel, NEXT_ADAPTER_PATH hace que todo `next build` use el adapter de Vercel:
+// mete los chunks en _next/static/immutable/ (carpeta reservada) y escribe en
+// .vercel/output. Los previews son HTML estático, así que se exportan sin adapter.
+const { NEXT_ADAPTER_PATH: _adapter, ...baseEnv } = process.env;
+
 function run(cmd, args, cwd, env) {
   console.log(`\n▸ ${basename(cwd)}: ${cmd} ${args.join(" ")}`);
-  const r = spawnSync(cmd, args, { cwd, env: { ...process.env, ...env }, stdio: "inherit" });
+  const r = spawnSync(cmd, args, { cwd, env: { ...baseEnv, ...env }, stdio: "inherit" });
   if (r.status !== 0) throw new Error(`Falló ${cmd} en ${cwd}`);
 }
 
