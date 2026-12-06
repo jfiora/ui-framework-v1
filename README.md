@@ -32,6 +32,8 @@ apps/
   mobile/      Expo SDK 58 + expo-router: tabs con tab bar flotante, Home / Explore / Profile
   landing-cupertino/  Next.js: landing estilo Apple (/) + app web con listas agrupadas (/app)
   mobile-cupertino/   Expo: tabs nativas, títulos grandes, búsqueda nativa, Settings estilo iOS
+  showcase/    sitio para navegar todos los kits: previews en vivo, temas, guía y comparador
+kits/          registro de kits que muestra el showcase (un kit.json por kit)
 docs/
   design-system.md   principios, voz, color, tipografía, espacio, motion, recetas
   cupertino.md       la variante estilo Apple: principios, componentes y recetas
@@ -50,6 +52,17 @@ pnpm dev:mobile     # Expo (i = iOS, a = Android, w = web)
 pnpm dev:landing-cupertino
 pnpm dev:mobile-cupertino
 ```
+
+## Showcase
+
+Sitio para ver todos los kits del repo: galería, previews en vivo (desktop / tablet / mobile), cambio de tema, paleta, guía y comparador lado a lado.
+
+```bash
+pnpm showcase:previews   # exporta las apps de cada kit a apps/showcase/public/previews
+pnpm dev:showcase
+```
+
+Para sumar una UI nueva, subila como app en `apps/` y registrala en `kits/` (ver [`kits/README.md`](kits/README.md)).
 
 ## Lanzar un producto nuevo
 

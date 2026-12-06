@@ -10,7 +10,10 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "dev:landing-cupertino": "pnpm --filter landing-cupertino dev",
     "dev:mobile-cupertino": "pnpm --filter mobile-cupertino start",
-    "build:landing-cupertino": "pnpm --filter landing-cupertino build"
+    "build:landing-cupertino": "pnpm --filter landing-cupertino build",
+    "showcase:previews": "pnpm --filter showcase previews",
+    "dev:showcase": "pnpm --filter showcase dev",
+    "build:showcase": "pnpm --filter showcase build"
   },
   "packageManager": "pnpm@10.33.3"
 }

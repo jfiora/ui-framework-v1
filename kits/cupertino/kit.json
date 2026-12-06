@@ -1,0 +1,13 @@
+{
+  "name": "Cupertino",
+  "description": "Estilo Apple: el producto es el héroe, tipografía del sistema y controles nativos de iOS.",
+  "order": 2,
+  "tags": ["landing", "web app", "mobile"],
+  "themes": ["cupertino", "cupertino-dark"],
+  "previews": [
+    { "id": "landing", "label": "Landing", "type": "web", "app": "apps/landing-cupertino", "path": "/" },
+    { "id": "settings", "label": "Web app", "type": "web", "app": "apps/landing-cupertino", "path": "/app/" },
+    { "id": "mobile", "label": "Mobile", "type": "mobile", "app": "apps/mobile-cupertino", "path": "/" }
+  ],
+  "docs": "docs/cupertino.md"
+}

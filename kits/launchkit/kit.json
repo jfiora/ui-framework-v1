@@ -1,0 +1,13 @@
+{
+  "name": "Launchkit",
+  "description": "Playful, con aire, usabilidad primero. Cuatro sabores para productos B2C y apps de consumo.",
+  "order": 1,
+  "tags": ["landing", "web app", "mobile"],
+  "themes": ["midnight", "terminal", "daylight", "ink"],
+  "previews": [
+    { "id": "landing", "label": "Landing", "type": "web", "app": "apps/landing", "path": "/" },
+    { "id": "dashboard", "label": "Web app", "type": "web", "app": "apps/landing", "path": "/app/" },
+    { "id": "mobile", "label": "Mobile", "type": "mobile", "app": "apps/mobile", "path": "/" }
+  ],
+  "docs": "docs/design-system.md"
+}
