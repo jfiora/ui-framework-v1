@@ -1,6 +1,6 @@
 import tokens from "../tokens.json";
 
-export type ThemeName = "midnight" | "terminal" | "daylight" | "ink";
+export type ThemeName = "midnight" | "terminal" | "daylight" | "ink" | "cupertino" | "cupertino-dark";
 export const themeNames = tokens.color.themes.map((t) => t.id) as ThemeName[];
 
 type ColorName =
@@ -25,7 +25,10 @@ function colorsFor(theme: ThemeName): ThemeColors {
 export const themes = Object.fromEntries(themeNames.map((n) => [n, colorsFor(n)])) as Record<ThemeName, ThemeColors>;
 
 /** Tema claro u oscuro (para StatusBar, color-scheme, etc.) */
-export const isDark = (t: ThemeName) => t !== "daylight";
+export const isDark = (t: ThemeName) => t !== "daylight" && t !== "cupertino";
+
+/** Temas estilo Apple: fuente del sistema, componentes Cupertino. */
+export const isCupertino = (t: ThemeName) => t.startsWith("cupertino");
 
 const px = (v: string) => parseFloat(v);
 const byName = (list: { name: string; value: string }[], prefix: string) =>
@@ -37,7 +40,7 @@ export const spacing = byName(tokens.spacing.tokens, "space-") as Record<"1"|"2"
 export const radius = byName(tokens.radius.tokens, "radius-") as Record<"sm"|"md"|"lg"|"xl"|"pill", number>;
 export const duration = { fast: 120, base: 200, slow: 360 } as const;
 
-export type TypeStyle = { fontSize: number; lineHeight: number; fontWeight: number; letterSpacing?: number; family: "display" | "sans" | "mono" };
+export type TypeStyle = { fontSize: number; lineHeight: number; fontWeight: number; letterSpacing?: number; family: "display" | "sans" | "mono" | "system" };
 /** Escala tipográfica en px (lineHeight resuelto a px). */
 export const typeScale = Object.fromEntries(
   tokens.type.groups.flatMap((g) =>
@@ -50,7 +53,16 @@ export const typeScale = Object.fromEntries(
       return [s.name, { fontSize: fs, lineHeight: Math.round(lh), fontWeight: s.fontWeight, letterSpacing: ls, family: g.family as TypeStyle["family"] }];
     }),
   ),
-) as Record<"display-xl"|"display-l"|"display-m"|"title"|"body-l"|"body"|"body-strong"|"small"|"eyebrow"|"data", TypeStyle>;
+) as Record<TypeName, TypeStyle>;
+
+export type TypeName =
+  | "display-xl" | "display-l" | "display-m" | "title" | "body-l" | "body" | "body-strong" | "small" | "eyebrow" | "data"
+  | "cu-hero" | "cu-headline" | "cu-tile" | "cu-subhead" | "cu-body" | "cu-fine"
+  | IosTextStyle;
+/** Estilos de texto de iOS (HIG). */
+export type IosTextStyle =
+  | "ios-large-title" | "ios-title1" | "ios-title2" | "ios-title3" | "ios-headline" | "ios-body"
+  | "ios-callout" | "ios-subheadline" | "ios-footnote" | "ios-caption";
 
 /** Identidad de un producto: tema base + overrides de marca. */
 export type ProductTheme = {

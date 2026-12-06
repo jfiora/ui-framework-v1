@@ -14,7 +14,7 @@ themes.forEach((th, i) => {
   const sel = i === 0 ? `:root, [data-theme="${th}"]` : `[data-theme="${th}"]`;
   css += `${sel} {\n` + perTheme.map((x) => `  --${x.name}: ${x.value[th]};`).join("\n") + `\n}\n\n`;
 });
-const scheme = { daylight: "light" };
+const scheme = { daylight: "light", cupertino: "light" };
 css += themes.map((th) => `[data-theme="${th}"] { color-scheme: ${scheme[th] ?? "dark"}; }`).join("\n") + "\n\n";
 css += `:root {\n` + t.duration.tokens.map((x) => `  --${x.name}: ${x.value};`).join("\n") +
   `\n  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --ease-out: cubic-bezier(.22, 1, .36, 1);\n}\n\n`;
@@ -26,10 +26,13 @@ css += t.color.tokens.map((x) => `  --color-${x.name}: var(--${x.name});`).join(
 css += t.radius.tokens.map((x) => `  --${x.name}: ${x.value};`).join("\n") + "\n";
 css += t.shadow.tokens.map((x) => `  --shadow-${x.name}: var(--${x.name});`).join("\n") + "\n";
 css += `  --font-display: var(--lk-font-display, var(--nf-display, "Cal Sans")), ui-sans-serif, system-ui, sans-serif;\n`;
-css += `  --font-sans: var(--nf-sans, "Geist"), ui-sans-serif, system-ui, sans-serif;\n`;
+css += `  --font-sans: var(--lk-font-sans, var(--nf-sans, "Geist")), ui-sans-serif, system-ui, sans-serif;\n`;
 css += `  --font-mono: var(--nf-mono, "Geist Mono"), ui-monospace, monospace;\n`;
 css += `  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);\n`;
 css += `}\n\n`;
+const sys = t.type.families.system;
+css += `/* Cupertino: fuente del sistema (SF Pro en Apple, Inter como respaldo vía --nf-inter) */\n`;
+css += `[data-theme^="cupertino"] { --lk-font-display: ${sys.replace('"Inter"', 'var(--nf-inter, "Inter")')}; --lk-font-sans: ${sys.replace('"Inter"', 'var(--nf-inter, "Inter")')}; }\n\n`;
 css += `/* Terminal usa la mono también para títulos */\n[data-theme="terminal"] { --lk-font-display: var(--nf-mono, "Geist Mono"); }\n`;
 
 writeFileSync(join(root, "theme.css"), css);

@@ -4,15 +4,17 @@ import {
   type PressableProps, type StyleProp, type TextInputProps, type TextProps, type TextStyle, type ViewProps, type ViewStyle,
 } from "react-native";
 import * as Haptics from "expo-haptics";
-import { duration, radius, spacing, typeScale, type ThemeName } from "@launchkit/tokens";
+import { duration, isCupertino, radius, spacing, typeScale, type ThemeName } from "@launchkit/tokens";
 import { fontFamily } from "./fonts";
 import { useLaunchkit } from "./theme";
 
 /* ---------- Text ---------- */
 export type TextVariant = keyof typeof typeScale;
 
-function familyFor(variant: TextVariant, theme: ThemeName): string {
+function familyFor(variant: TextVariant, theme: ThemeName): string | undefined {
   const s = typeScale[variant];
+  // Cupertino y estilos iOS: fuente del sistema (SF Pro en iOS, Roboto en Android)
+  if (s.family === "system" || (isCupertino(theme) && s.family !== "mono")) return undefined;
   if (s.family === "display") return theme === "terminal" ? fontFamily.mono[500] : fontFamily.display;
   if (s.family === "mono") return s.fontWeight >= 500 ? fontFamily.mono[500] : fontFamily.mono[400];
   return s.fontWeight >= 600 ? fontFamily.sans[600] : s.fontWeight >= 500 ? fontFamily.sans[500] : fontFamily.sans[400];
@@ -25,9 +27,10 @@ export function Text({ variant = "body", tone = "ink", style, ...p }: TextProps 
   const s = typeScale[variant];
   const color = { ink: colors.ink, muted: colors.inkMuted, brand: colors.brandStrong, positive: colors.positive, negative: colors.negative, onBrand: colors.onBrand }[tone];
   const upper = variant === "eyebrow";
+  const family = familyFor(variant, name);
   return (
     <RNText
-      style={[{ color, fontFamily: familyFor(variant, name), fontSize: s.fontSize, lineHeight: s.lineHeight, letterSpacing: s.letterSpacing, textTransform: upper ? "uppercase" : undefined }, style]}
+      style={[{ color, fontFamily: family, fontWeight: family ? undefined : (String(s.fontWeight) as TextStyle["fontWeight"]), fontSize: s.fontSize, lineHeight: s.lineHeight, letterSpacing: s.letterSpacing, textTransform: upper ? "uppercase" : undefined }, style]}
       {...p}
     />
   );
@@ -38,7 +41,8 @@ type Variant = "primary" | "secondary" | "ghost";
 export function Button({ title, variant = "primary", size = "md", haptic = true, style, onPress, disabled, ...p }: PressableProps & {
   title: string; variant?: Variant; size?: "sm" | "md" | "lg"; haptic?: boolean; style?: StyleProp<ViewStyle>;
 }) {
-  const { colors } = useLaunchkit();
+  const { colors, name } = useLaunchkit();
+  const cupertino = isCupertino(name);
   const scale = useRef(new Animated.Value(1)).current;
   const to = (v: number) => Animated.spring(scale, { toValue: v, useNativeDriver: true, speed: 40, bounciness: 10 }).start();
   const h = { sm: 36, md: 44, lg: 52 }[size];
@@ -56,11 +60,11 @@ export function Button({ title, variant = "primary", size = "md", haptic = true,
           styles.btn,
           { height: h, paddingHorizontal: size === "sm" ? 14 : size === "lg" ? 26 : 20, backgroundColor: bg },
           variant === "secondary" && { borderWidth: 1, borderColor: colors.line },
-          variant === "primary" && !disabled && { shadowColor: colors.brand, shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
+          variant === "primary" && !disabled && !cupertino && { shadowColor: colors.brand, shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
         ]}
         {...p}
       >
-        <Text variant="body-strong" style={{ color: fg, fontSize: size === "sm" ? 14 : size === "lg" ? 16 : 15 }}>{title}</Text>
+        <Text variant={cupertino ? "ios-headline" : "body-strong"} style={{ color: fg, fontSize: size === "sm" ? 14 : size === "lg" ? 17 : 15 }}>{title}</Text>
       </Pressable>
     </Animated.View>
   );

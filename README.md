@@ -10,6 +10,9 @@ Un producto nuevo = elegir un tema, cambiar el color de marca y escribir el copy
 | `terminal` | taki, desk.sol | dev tools, productividad |
 | `daylight` | Fonder | finanzas, salud, público amplio (único claro) |
 | `ink` | Volume | IA, creators, analytics |
+| `cupertino` / `cupertino-dark` | estilo Apple | salud, finanzas, productividad, apps iPhone-first |
+
+Los temas `cupertino` tienen su propia variante de componentes y templates: mirá [`docs/cupertino.md`](docs/cupertino.md).
 
 Vista rápida de los 4 temas: abrí [`docs/preview/launchkit-temas.html`](docs/preview/launchkit-temas.html) en el navegador.
 
@@ -19,14 +22,19 @@ Vista rápida de los 4 temas: abrí [`docs/preview/launchkit-temas.html`](docs/p
 packages/
   tokens/      tokens.json (fuente única) → theme.css (CSS vars + Tailwind v4) y API TS para React Native
   ui/          componentes web (React + Tailwind): Button, Badge, Input, Combo, Card, StatTile, List, Toast…
-               y bloques de landing: Nav, Hero, Section, FeatureGrid, ProductShot, CtaBanner, Footer
+               bloques de landing: Nav, Hero, Section, FeatureGrid, ProductShot, CtaBanner, Footer
+               y Cupertino: GlobalNav, CuHero, CuSection, CuTile, CuStats, PhoneFrame, GroupedList, Toggle…
   ui-native/   componentes Expo con la misma API: Text, Button (spring + haptics), Card, Input, List,
                StatTile, Toast, TabBarShell/TabBarButton, LaunchkitProvider, useLaunchkitFonts
+               y Cupertino: GroupedSection, Cell, IconTile, SegmentedControl, InsetCard, systemColors
 apps/
   landing/     Next.js 16: landing (/) + ejemplo de dashboard (/app) + selector de temas para previsualizar
   mobile/      Expo SDK 58 + expo-router: tabs con tab bar flotante, Home / Explore / Profile
+  landing-cupertino/  Next.js: landing estilo Apple (/) + app web con listas agrupadas (/app)
+  mobile-cupertino/   Expo: tabs nativas, títulos grandes, búsqueda nativa, Settings estilo iOS
 docs/
   design-system.md   principios, voz, color, tipografía, espacio, motion, recetas
+  cupertino.md       la variante estilo Apple: principios, componentes y recetas
   implementation.md  cómo funciona el monorepo y checklist para lanzar
   components/        guía de uso de cada componente
 ```
@@ -39,11 +47,13 @@ Requiere Node 20+ y pnpm 10.
 pnpm install
 pnpm dev:landing    # http://localhost:3000
 pnpm dev:mobile     # Expo (i = iOS, a = Android, w = web)
+pnpm dev:landing-cupertino
+pnpm dev:mobile-cupertino
 ```
 
 ## Lanzar un producto nuevo
 
-1. Copiá `apps/landing` y/o `apps/mobile` a una carpeta nueva y cambiale el `name` en `package.json`.
+1. Copiá `apps/landing` y/o `apps/mobile` (o sus versiones `-cupertino`) a una carpeta nueva y cambiale el `name` en `package.json`.
 2. Editá `product.config.ts` (web) o `src/product.ts` (mobile): nombre, `theme` y, si querés color propio, `overrides`.
 3. Escribí el copy de `app/page.tsx` siguiendo la receta de `docs/design-system.md`.
 4. Mobile: actualizá colores de splash/icono en `app.json`.
