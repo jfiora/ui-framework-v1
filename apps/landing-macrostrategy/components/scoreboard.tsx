@@ -31,6 +31,11 @@ const et = (iso?: string) => {
   return d.toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) + " ET";
 };
 
+const utc = (iso?: string) => {
+  const d = iso ? new Date(iso) : null;
+  return d && !Number.isNaN(d.getTime()) ? d.toISOString().slice(0, 16).replace("T", " ") + " UTC" : null;
+};
+
 function Unavailable() {
   return (
     <Panel title="Weekend Oracle scoreboard" meta={<DeskBadge tone="neutral">offline</DeskBadge>}>
@@ -74,6 +79,7 @@ export function Scoreboard() {
   const weeks = (data.weeks ?? []).slice(0, 4);
   const cluster = data.cluster ?? "devnet";
   const nextCommit = et(data.next?.commitAt);
+  const updated = utc(data.updatedAt);
   const oracleBetter = num(s.meanAbsErrorImpliedPct) && num(s.meanAbsErrorBaselinePct) ? s.meanAbsErrorImpliedPct < s.meanAbsErrorBaselinePct : undefined;
 
   return (
@@ -87,7 +93,7 @@ export function Scoreboard() {
 
       <Panel
         title="Per asset"
-        meta={<span>{cluster}{data.simulated ? " · simulated" : ""}{data.updatedAt ? " · updated " + new Date(data.updatedAt).toISOString().slice(0, 16).replace("T", " ") + " UTC" : ""}</span>}
+        meta={<span>{cluster}{data.simulated ? " · simulated" : ""}{updated ? " · updated " + updated : ""}</span>}
       >
         <DataTable
           caption="Weekend Oracle results per asset"

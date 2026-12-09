@@ -4,6 +4,8 @@ import {
   Panel, SideBadge, TickerStrip,
 } from "@launchkit/ui";
 import { Scoreboard } from "@/components/scoreboard";
+// Import estático: Next le agrega el basePath (el showcase sirve esta app bajo /previews/...).
+import avatar from "@/public/avatar.jpg";
 import { product } from "@/product.config";
 
 // Tickers de las acciones tokenizadas del oráculo. Solo símbolos: ningún precio hardcodeado.
@@ -25,7 +27,7 @@ export default function Home() {
   const logo = (
     <DeskLogo
       name={product.name}
-      icon={<Image src="/avatar.jpg" alt="" width={20} height={20} className="size-5 rounded-[4px]" />}
+      icon={<Image src={avatar} alt="" width={20} height={20} className="size-5 rounded-[4px]" />}
     />
   );
   return (
