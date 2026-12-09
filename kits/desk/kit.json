@@ -1,0 +1,23 @@
+{
+  "name": "Desk",
+  "description": "Oscuro y denso en datos, con aire de mesa de trading: mono tabular, tickers y verde/rojo para long y short.",
+  "order": 3,
+  "tags": [
+    "landing",
+    "trading",
+    "data"
+  ],
+  "themes": [
+    "desk"
+  ],
+  "previews": [
+    {
+      "id": "landing",
+      "label": "Landing MacroStrategy",
+      "type": "web",
+      "app": "apps/landing-macrostrategy",
+      "path": "/"
+    }
+  ],
+  "docs": "docs/desk.md"
+}

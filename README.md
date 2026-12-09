@@ -11,8 +11,9 @@ Un producto nuevo = elegir un tema, cambiar el color de marca y escribir el copy
 | `daylight` | Fonder | finanzas, salud, público amplio (único claro) |
 | `ink` | Volume | IA, creators, analytics |
 | `cupertino` / `cupertino-dark` | estilo Apple | salud, finanzas, productividad, apps iPhone-first |
+| `desk` | mesa de trading | mercados, cripto, analytics densos (oscuro, mono tabular, verde/rojo para long/short) |
 
-Los temas `cupertino` tienen su propia variante de componentes y templates: mirá [`docs/cupertino.md`](docs/cupertino.md).
+Los temas `cupertino` tienen su propia variante de componentes y templates: mirá [`docs/cupertino.md`](docs/cupertino.md). El tema `desk` también tiene sus componentes (`DeskNav`, `Panel`, `Metric`, `DataTable`, `SideBadge`…): mirá [`docs/desk.md`](docs/desk.md).
 
 Vista rápida de los 4 temas: abrí [`docs/preview/launchkit-temas.html`](docs/preview/launchkit-temas.html) en el navegador.
 
@@ -24,6 +25,7 @@ packages/
   ui/          componentes web (React + Tailwind): Button, Badge, Input, Combo, Card, StatTile, List, Toast…
                bloques de landing: Nav, Hero, Section, FeatureGrid, ProductShot, CtaBanner, Footer
                y Cupertino: GlobalNav, CuHero, CuSection, CuTile, CuStats, PhoneFrame, GroupedList, Toggle…
+               y Desk: DeskNav, DeskHero, DeskSection, Panel, Metric, DataTable, SideBadge, TickerStrip…
   ui-native/   componentes Expo con la misma API: Text, Button (spring + haptics), Card, Input, List,
                StatTile, Toast, TabBarShell/TabBarButton, LaunchkitProvider, useLaunchkitFonts
                y Cupertino: GroupedSection, Cell, IconTile, SegmentedControl, InsetCard, systemColors
@@ -32,11 +34,13 @@ apps/
   mobile/      Expo SDK 58 + expo-router: tabs con tab bar flotante, Home / Explore / Profile
   landing-cupertino/  Next.js: landing estilo Apple (/) + app web con listas agrupadas (/app)
   mobile-cupertino/   Expo: tabs nativas, títulos grandes, búsqueda nativa, Settings estilo iOS
+  landing-macrostrategy/  Next.js (export estático): landing de MacroStrategy con el kit Desk
   showcase/    sitio para navegar todos los kits: previews en vivo, temas, guía y comparador
 kits/          registro de kits que muestra el showcase (un kit.json por kit)
 docs/
   design-system.md   principios, voz, color, tipografía, espacio, motion, recetas
   cupertino.md       la variante estilo Apple: principios, componentes y recetas
+  desk.md            el kit Desk (mercados y trading): spec, tokens, componentes y landing de MacroStrategy
   implementation.md  cómo funciona el monorepo y checklist para lanzar
   components/        guía de uso de cada componente
 ```
