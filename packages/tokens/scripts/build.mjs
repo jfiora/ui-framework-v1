@@ -35,5 +35,7 @@ css += `/* Cupertino: fuente del sistema (SF Pro en Apple, Inter como respaldo v
 css += `[data-theme^="cupertino"] { --lk-font-display: ${sys.replace('"Inter"', 'var(--nf-inter, "Inter")')}; --lk-font-sans: ${sys.replace('"Inter"', 'var(--nf-inter, "Inter")')}; }\n\n`;
 css += `/* Terminal usa la mono también para títulos */\n[data-theme="terminal"] { --lk-font-display: var(--nf-mono, "Geist Mono"); }\n`;
 
+css += '\n/* Desk: titulares en mono y cifras tabulares en todo el kit */\n[data-theme="desk"] { --lk-font-display: var(--nf-mono, "Geist Mono"); font-variant-numeric: tabular-nums; }\n';
+
 writeFileSync(join(root, "theme.css"), css);
 console.log(`theme.css generado (${themes.length} temas)`);

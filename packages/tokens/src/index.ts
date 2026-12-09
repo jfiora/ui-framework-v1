@@ -1,6 +1,6 @@
 import tokens from "../tokens.json";
 
-export type ThemeName = "midnight" | "terminal" | "daylight" | "ink" | "cupertino" | "cupertino-dark";
+export type ThemeName = "midnight" | "terminal" | "daylight" | "ink" | "cupertino" | "cupertino-dark" | "desk";
 export const themeNames = tokens.color.themes.map((t) => t.id) as ThemeName[];
 
 type ColorName =
