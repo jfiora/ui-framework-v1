@@ -1,6 +1,6 @@
 # Desk: el kit para mercados y trading
 
-> Spec del kit. Se aprueba en el PR antes de seguir ampliándolo. Primer uso: [`apps/landing-macrostrategy`](../apps/landing-macrostrategy).
+> Spec del kit. Se aprueba en el PR antes de seguir ampliándolo. Primer uso: la landing de MacroStrategy, en [`jfiora/longtail-coingeckoXsuperteam`](https://github.com/jfiora/longtail-coingeckoXsuperteam) (`landing/`).
 
 Desk es la tercera familia de estilo, junto a Launchkit (playful) y Cupertino (estilo Apple). Es **oscuro, denso en datos y con aire de mesa de trading**: números en mono, tickers, verde y rojo solo para datos, tablas compactas y una grilla sutil de fondo. Comparte tokens, estructura y stack con los otros kits.
 
@@ -78,27 +78,16 @@ Son componentes de servidor, sin estado. Lo que consulta datos (como el scoreboa
 
 ## Primer uso: landing de MacroStrategy
 
-App: `apps/landing-macrostrategy` (Next.js, export estático). Producto: MacroStrategy ([@MacroStratSOL](https://x.com/MacroStratSOL)), app de Solana Seeker (Android) de @fi0rdi y @enltddd para el hackathon Long Tail (CoinGecko API × Superteam). Copy en inglés, como las otras landings.
+La landing de MacroStrategy ([@MacroStratSOL](https://x.com/MacroStratSOL)) vive en el repo del hackathon, [`jfiora/longtail-coingeckoXsuperteam`](https://github.com/jfiora/longtail-coingeckoXsuperteam), en `landing/` (Vite + React, build estático). Ese repo vendoriza `desk.tsx`, `cn.ts` y los tokens del tema `desk`; si el kit cambia acá, hay que copiar los cambios a mano. El build y el deploy en Vercel están documentados en `landing/README.md` de ese repo.
 
-Secciones:
+Sigue la receta de arriba: hero, cómo funciona, weekend gap, scoreboard del Weekend Oracle (datos en vivo, sin números hardcodeados) y "coming soon" para las tiendas.
 
-1. **Hero.** "Wall Street closes. Tokenized stocks don't." Call long/short/wait sobre acciones tokenizadas en Solana, sellada en devnet con el precio de CoinGecko, resuelve en 1h, solo paper trading.
-2. **How it works.** Call → sealed on devnet → resolves in 1h.
-3. **Weekend gap.** Línea de tiempo viernes 16:00 ET → fin de semana 24/7 → lunes 09:30 ET. Ejemplo: Tesla tokenizada se movió 9.49% entre el cierre del viernes y el pre-open del lunes.
-4. **Weekend Oracle.** Scoreboard en vivo desde `https://longtail-demo.taile5a25a.ts.net/api/oracle`: métricas del resumen, tabla por activo y recibos on-chain (commit/resolve en el explorer). Se consulta en el cliente; si falla se muestra un estado "unavailable". **No hay números hardcodeados.**
-5. **Get the app.** "Coming soon" en Solana dApp Store y Google Play, sin links ni badges oficiales hasta que existan.
-6. **Footer.** X de @MacroStratSOL, @fi0rdi y @enltddd, y "Built for the Long Tail hackathon".
+## Showcase
 
-Imágenes: solo la foto de perfil de @MacroStratSOL (ícono de la app) como logo, favicon y og:image. Sin capturas todavía.
-
-## Cómo desplegar la landing
-
-- **Vercel:** nuevo proyecto con *Root Directory* `apps/landing-macrostrategy` (Framework: Next.js, el export estático lo detecta solo). Dejá activado "Include files outside the Root Directory" para que tome `packages/*`.
-- **Local:** `pnpm install && pnpm --filter landing-macrostrategy build` genera `apps/landing-macrostrategy/out`.
-- **Showcase:** el kit se registra en `kits/desk/kit.json`; `pnpm showcase:previews` exporta el preview.
+El kit se registra en `kits/desk/kit.json`. Por ahora no tiene preview: la única app que lo usa está en el otro repo. Cuando haya una app de ejemplo en `apps/`, se agrega en `previews` y `pnpm showcase:previews` la exporta.
 
 ## Pendiente / siguiente
 
-- Capturas de la app y video cuando existan; links de Solana dApp Store y Google Play cuando se publique.
+- App de ejemplo de Desk en `apps/` para el preview del showcase.
 - `ui-native`: componentes Expo de Desk (el tema ya funciona con los componentes existentes).
 - App web de ejemplo (`/app`) con una tabla de posiciones.

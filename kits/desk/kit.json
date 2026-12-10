@@ -10,14 +10,6 @@
   "themes": [
     "desk"
   ],
-  "previews": [
-    {
-      "id": "landing",
-      "label": "Landing MacroStrategy",
-      "type": "web",
-      "app": "apps/landing-macrostrategy",
-      "path": "/"
-    }
-  ],
+  "previews": [],
   "docs": "docs/desk.md"
 }
