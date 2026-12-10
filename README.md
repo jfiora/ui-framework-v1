@@ -34,13 +34,12 @@ apps/
   mobile/      Expo SDK 58 + expo-router: tabs con tab bar flotante, Home / Explore / Profile
   landing-cupertino/  Next.js: landing estilo Apple (/) + app web con listas agrupadas (/app)
   mobile-cupertino/   Expo: tabs nativas, títulos grandes, búsqueda nativa, Settings estilo iOS
-  landing-macrostrategy/  Next.js (export estático): landing de MacroStrategy con el kit Desk
   showcase/    sitio para navegar todos los kits: previews en vivo, temas, guía y comparador
 kits/          registro de kits que muestra el showcase (un kit.json por kit)
 docs/
   design-system.md   principios, voz, color, tipografía, espacio, motion, recetas
   cupertino.md       la variante estilo Apple: principios, componentes y recetas
-  desk.md            el kit Desk (mercados y trading): spec, tokens, componentes y landing de MacroStrategy
+  desk.md            el kit Desk (mercados y trading): spec, tokens, componentes y receta de landing
   implementation.md  cómo funciona el monorepo y checklist para lanzar
   components/        guía de uso de cada componente
 ```
